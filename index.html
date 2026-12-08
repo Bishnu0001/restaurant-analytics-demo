@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive overview of restaurant orders and delivery performance.">
+<title>Restaurant Analytics</title>
+<link rel="stylesheet" href="style.css">
+<script src="dashboard.js" defer></script>
+</head>
+<body>
+<header><div class="shell masthead"><strong>Restaurant Analytics</strong><a href="https://github.com/Bishnu0001/restaurant-analytics-demo">View source ↗</a></div></header>
+<main class="shell">
+<section class="intro">
+  <div><h1>Orders &amp; delivery</h1><p>Explore order demand, order value and delivery performance over time.</p></div>
+  <div class="filters">
+    <label>Year<select id="year"><option value="">All years</option></select></label>
+    <label>Order status<select id="status"><option value="">All statuses</option></select></label>
+  </div>
+</section>
+<p id="message" role="status">Loading order summary…</p>
+<div id="content" hidden>
+  <section id="metrics" class="metrics" aria-label="Key metrics"></section>
+  <div class="panels">
+    <section class="card">
+      <div class="panel-head"><h2>Monthly activity</h2><label>Metric<select id="measure"><option value="orders">Orders</option><option value="value">Order value</option></select></label></div>
+      <div id="trend" class="bars" role="group" aria-label="Monthly values"></div>
+      <p id="bar-detail" class="detail" aria-live="polite">Hover over or focus a bar for its exact value.</p>
+    </section>
+    <section class="card">
+      <h2>Order status</h2>
+      <div id="breakdown"></div>
+      <p class="detail">Share of selected orders.</p>
+    </section>
+  </div>
+  <section class="card table-card">
+    <h2>Monthly breakdown</h2>
+    <div class="table-scroll"><table><thead><tr><th scope="col">Month</th><th scope="col">Orders</th><th scope="col">Order value</th><th scope="col">Avg. delivery</th><th scope="col">Late deliveries</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+</div>
+<footer>Order value includes all statuses unless filtered. Delivery metrics use delivered orders with recorded times. Late means over 45 minutes.</footer>
+</main>
+</body>
+</html>
